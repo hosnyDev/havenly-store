@@ -229,4 +229,31 @@ describe('rate limiting', () => {
     await new Promise((done) => limited.close(done));
     await rm(limitedDir, { recursive: true, force: true });
   });
+
+  it('limits each client separately behind a trusted proxy', async () => {
+    const proxiedDir = await mkdtemp(join(tmpdir(), 'havenly-proxy-'));
+    const proxied = createServer(
+      createApp({
+        catalogPath: join(ROOT, 'server', 'data', 'catalog.json'),
+        dataDir: proxiedDir,
+        distDir: join(ROOT, 'dist'),
+        rateLimit: 1,
+        trustProxy: true,
+      }),
+    );
+    await new Promise((done) => proxied.listen(0, done));
+    const url = `http://localhost:${proxied.address().port}/api/newsletter`;
+    const sendAs = (ip) =>
+      fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': `${ip}, 10.0.0.1` },
+        body: '{"email":"a@b.co"}',
+      });
+    // Every request comes through the same proxy, but each visitor has their own limit.
+    expect((await sendAs('203.0.113.7')).status).toBe(201);
+    expect((await sendAs('198.51.100.4')).status).toBe(201);
+    expect((await sendAs('203.0.113.7')).status).toBe(429);
+    await new Promise((done) => proxied.close(done));
+    await rm(proxiedDir, { recursive: true, force: true });
+  });
 });

@@ -31,7 +31,20 @@ function methodNotAllowed(allowed) {
   return error;
 }
 
-export function createApp({ catalogPath, dataDir, distDir, serveStatic = false, rateLimit = 30 }) {
+/**
+ * @param {object} options
+ * @param {boolean} [options.trustProxy] Behind a proxy that sets X-Forwarded-For (Vercel
+ *   does, and overwrites any value the client sent), rate-limit by that client IP instead
+ *   of the proxy's address. Leave it off when clients connect directly.
+ */
+export function createApp({
+  catalogPath,
+  dataDir,
+  distDir,
+  serveStatic = false,
+  rateLimit = 30,
+  trustProxy = false,
+}) {
   const orders = createJsonCollection(join(dataDir, 'orders.json'));
   const messages = createJsonCollection(join(dataDir, 'contact-messages.json'));
   const subscribers = createJsonCollection(join(dataDir, 'newsletter.json'));
@@ -42,8 +55,16 @@ export function createApp({ catalogPath, dataDir, distDir, serveStatic = false, 
     return JSON.parse(await readFile(catalogPath, 'utf8'));
   }
 
+  function clientAddress(req) {
+    const forwarded = req.headers['x-forwarded-for'];
+    if (trustProxy && typeof forwarded === 'string' && forwarded.trim()) {
+      return forwarded.split(',')[0].trim();
+    }
+    return req.socket?.remoteAddress ?? 'unknown';
+  }
+
   function guardWrite(req) {
-    if (!allowWrite(req.socket.remoteAddress ?? 'unknown')) {
+    if (!allowWrite(clientAddress(req))) {
       throw new HttpError(
         429,
         'rate_limited',
