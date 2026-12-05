@@ -1,6 +1,15 @@
-import { Link } from 'react-router';
-import { buttonClass } from '../components/ui/Button';
-import { company } from '../content/company';
+import { Bestsellers } from '../components/home/Bestsellers';
+import { CategoryTiles } from '../components/home/CategoryTiles';
+import { CtaBand } from '../components/home/CtaBand';
+import { Hero } from '../components/home/Hero';
+import { HowItWorks } from '../components/home/HowItWorks';
+import { PerksStrip } from '../components/home/PerksStrip';
+import { PlansSection } from '../components/home/PlansSection';
+import { SectionHeading } from '../components/home/SectionHeading';
+import { StarterKitSection } from '../components/home/StarterKitSection';
+import { Testimonials } from '../components/home/Testimonials';
+import { FaqList } from '../components/ui/FaqList';
+import { faqs } from '../content/home';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { cn } from '../lib/cn';
 import { container } from '../lib/layout';
@@ -8,13 +17,28 @@ import { container } from '../lib/layout';
 export function HomePage() {
   usePageTitle();
   return (
-    <section className="bg-night-900 text-white">
-      <div className={cn(container, 'py-24')}>
-        <h1 className="max-w-2xl text-5xl font-extrabold tracking-tight">{company.tagline}</h1>
-        <Link to="/build" className={buttonClass('primary', 'lg', 'mt-8')}>
-          Build your system
-        </Link>
-      </div>
-    </section>
+    <>
+      <Hero />
+      <PerksStrip />
+      <CategoryTiles />
+      <StarterKitSection />
+      <Bestsellers />
+      <HowItWorks />
+      <PlansSection />
+      <Testimonials />
+      <section
+        aria-labelledby="faq-title"
+        className={cn(container, 'grid gap-10 py-20 sm:py-24 lg:grid-cols-[1fr_1.6fr]')}
+      >
+        <SectionHeading
+          id="faq-title"
+          eyebrow="FAQ"
+          title="Good questions."
+          body="Can’t find what you’re looking for? Our team is around seven days a week."
+        />
+        <FaqList items={faqs} />
+      </section>
+      <CtaBand />
+    </>
   );
 }
