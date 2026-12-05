@@ -1,11 +1,9 @@
-@import '@fontsource-variable/figtree/wght.css';
-@import '@fontsource-variable/figtree/wght-italic.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
 @import 'tailwindcss';
 
 /* Design tokens taken from the Figma file. */
 @theme {
-  /* The design uses Gilroy (commercial). Figtree is the closest free match by metrics. */
-  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
   --color-brand: #4e2fd2;
   --color-brand-dark: #3d22b0;
