@@ -1,32 +1,48 @@
 @import '@fontsource-variable/plus-jakarta-sans/wght.css';
 @import 'tailwindcss';
 
-/* Design tokens taken from the Figma file. */
+/*
+ * Havenly design tokens: "Night & clarity".
+ * Night: deep navy surfaces for the brand moments (header, hero, footer).
+ * Clarity: bright, airy surfaces for shopping, with one electric-blue accent.
+ */
 @theme {
   --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
 
-  --color-brand: #4e2fd2;
-  --color-brand-dark: #3d22b0;
-  --color-panel: #edf4ff;
-  --color-ink: #0b0d10;
-  --color-ink-soft: #1f1f1f;
-  --color-muted: #484848;
-  --color-slate: #6f7882;
-  --color-subtle: #a8b2bd;
-  --color-line: #ced6de;
-  --color-rule: #1f1f1f;
-  --color-sale: #d8392b;
-  --color-price: #575757;
-  --color-success: #0aa288;
-  --color-link: #0000ee;
-  --color-chip-border: #cccccc;
-  --color-chip-active: rgb(29 240 187 / 0.04);
-  --color-stepper: #f0f4f7;
-  --color-stepper-border: #e6ebf0;
-  --color-stepper-icon: #525963;
-  --color-stepper-disabled: #f1f1f2;
+  --color-night-950: #050a1a;
+  --color-night-900: #0a1128;
+  --color-night-800: #121b3a;
+  --color-night-700: #1c2852;
+  --color-night-600: #2a3a6e;
+  /* Body text on night surfaces (8:1 on night-900). */
+  --color-night-muted: #a6b1d3;
+
+  --color-canvas: #f4f6fb;
+  --color-ink: #0c1530;
+  --color-ink-muted: #48536f;
+  /* Smallest text colour that still passes WCAG AA on white and canvas. */
+  --color-ink-subtle: #616c8a;
+  --color-line: #e2e7f1;
+
+  --color-accent: #3366ff;
+  --color-accent-strong: #1f4fe0;
+  --color-accent-soft: #ebf0ff;
+  --color-glow: #7ae7ff;
+
+  --color-success: #0b8a60;
+  --color-success-soft: #e7f7f0;
+  --color-danger: #d02a40;
+  --color-danger-soft: #fdecee;
+  --color-star: #ffb547;
+
+  --shadow-card: 0 1px 2px rgb(12 21 48 / 0.04), 0 12px 32px -16px rgb(12 21 48 / 0.18);
+  --shadow-lift: 0 2px 6px rgb(12 21 48 / 0.06), 0 24px 48px -20px rgb(12 21 48 / 0.32);
+  --shadow-glow: 0 10px 30px -10px rgb(51 102 255 / 0.65);
 
   --animate-fade-in: fade-in 200ms ease-out;
+  --animate-fade-up: fade-up 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-sheet-right: sheet-right 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --animate-float: float 6s ease-in-out infinite;
 
   @keyframes fade-in {
     from {
@@ -36,11 +52,66 @@
       opacity: 1;
     }
   }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes sheet-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  /* Legacy tokens used by the bundle builder until it's restyled. */
+  --color-brand: #3366ff;
+  --color-brand-dark: #1f4fe0;
+  --color-panel: #f4f6fb;
+  --color-ink-soft: #0c1530;
+  --color-muted: #48536f;
+  --color-slate: #616c8a;
+  --color-subtle: #616c8a;
+  --color-rule: #c9d1e3;
+  --color-sale: #d02a40;
+  --color-price: #48536f;
+  --color-link: #1f4fe0;
+  --color-chip-border: #d5dbe8;
+  --color-chip-active: #ebf0ff;
+  --color-stepper: #f4f6fb;
+  --color-stepper-border: #e2e7f1;
+  --color-stepper-icon: #48536f;
+  --color-stepper-disabled: #eef1f6;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  /* Modal sheets (cart, menu) shouldn't let the page scroll behind them. */
+  html:has(dialog[open]:modal) {
+    overflow: hidden;
   }
 
   body {
@@ -49,11 +120,23 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 
   dialog::backdrop {
-    background: rgb(11 13 16 / 0.45);
+    background: rgb(5 10 26 / 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 

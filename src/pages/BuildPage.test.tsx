@@ -1,11 +1,10 @@
-import { render, screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import App from './App';
-import { createCartReducer, emptyCart } from './domain/cart';
-import { buildCatalogIndex } from './domain/catalogIndex';
-import { CART_STORAGE_KEY, serializeCart } from './state/persistence';
-import { catalog } from './test/fixtures';
+import { createCartReducer, emptyCart } from '../domain/cart';
+import { buildCatalogIndex } from '../domain/catalogIndex';
+import { CART_STORAGE_KEY, serializeCart } from '../state/persistence';
+import { catalog } from '../test/fixtures';
+import { renderRoute } from '../test/renderRoute';
 
 /** Starts the app with the Essentials Kit already in the (autosaved) cart. */
 function seedStarterKit() {
@@ -21,8 +20,7 @@ function mockCatalogApi() {
 }
 
 async function renderApp() {
-  const user = userEvent.setup();
-  const view = render(<App />);
+  const { user, view } = renderRoute('/build');
   const review = await screen.findByRole('complementary', { name: 'Your security system' });
   const card = (title: string) => screen.getByRole('article', { name: title });
   return { user, view, review, card };
@@ -45,8 +43,6 @@ function displayedQuantity(group: HTMLElement | null) {
 beforeEach(() => {
   mockCatalogApi();
   seedStarterKit();
-  // jsdom doesn't implement these.
-  Element.prototype.scrollIntoView = vi.fn();
   window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as typeof window.matchMedia;
 });
 
@@ -150,8 +146,7 @@ describe('bundle builder', () => {
 
   it('shows an error with a retry when the catalog fails to load', async () => {
     vi.mocked(fetch).mockResolvedValueOnce(new Response('nope', { status: 500 }));
-    const user = userEvent.setup();
-    render(<App />);
+    const { user } = renderRoute('/build');
     expect(await screen.findByRole('alert')).toHaveTextContent(/couldn’t load/i);
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findByRole('complementary')).toBeVisible();
