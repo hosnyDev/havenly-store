@@ -6,6 +6,7 @@ import { CartPage } from './pages/CartPage';
 import { HomePage } from './pages/HomePage';
 import { ShopPage } from './pages/ShopPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ProductPage } from './pages/ProductPage';
 import { RouteErrorPage } from './pages/RouteErrorPage';
 
 export const routes: RouteObject[] = [
@@ -19,6 +20,7 @@ export const routes: RouteObject[] = [
           { index: true, element: <HomePage /> },
           { path: 'shop', element: <ShopPage /> },
           { path: 'shop/:categoryId', element: <ShopPage /> },
+          { path: 'products/:productId', element: <ProductPage /> },
           { path: 'build', element: <BuildPage /> },
           { path: 'cart', element: <CartPage /> },
           { path: '*', element: <NotFoundPage /> },
