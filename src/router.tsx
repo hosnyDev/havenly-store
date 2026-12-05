@@ -11,6 +11,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
 import { ProductPage } from './pages/ProductPage';
 import { RouteErrorPage } from './pages/RouteErrorPage';
+import { TrackOrderPage } from './pages/TrackOrderPage';
 
 export const routes: RouteObject[] = [
   {
@@ -27,6 +28,7 @@ export const routes: RouteObject[] = [
           { path: 'build', element: <BuildPage /> },
           { path: 'cart', element: <CartPage /> },
           { path: 'orders/:orderNumber', element: <OrderConfirmationPage /> },
+          { path: 'track', element: <TrackOrderPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

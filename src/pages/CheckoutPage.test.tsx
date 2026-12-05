@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import type { UserEvent } from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { CART_STORAGE_KEY } from '../state/persistence';
@@ -54,6 +54,20 @@ describe('checkout', () => {
     expect(request.shippingMethodId).toBe('express');
     expect(request.payment).toEqual({ token: 'tok_visa', brand: 'visa', last4: '4242' });
     expect(JSON.stringify(request)).not.toContain('4242424242424242');
+  });
+
+  it('lets the shopper track the order from the confirmation', async () => {
+    mockOrdersApi();
+    const { user } = await openCheckout();
+    await fillDetails(user);
+    await user.click(await screen.findByRole('button', { name: /continue to payment/i }));
+    await user.click(screen.getByRole('button', { name: /mastercard: approved/i }));
+    await user.click(screen.getByRole('button', { name: /^pay/i }));
+
+    await user.click(await screen.findByRole('link', { name: /track this order/i }));
+    const result = await screen.findByRole('region', { name: 'Order HV-TEST42' });
+    expect(within(result).getByText('Mastercard ending in 4444')).toBeVisible();
+    expect(within(result).getByText('$209.87')).toBeVisible();
   });
 
   it('flags missing details and moves focus to the first one', async () => {
