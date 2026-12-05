@@ -21,6 +21,7 @@ function isCatalog(value: unknown): value is Catalog {
     Array.isArray(candidate.products) &&
     Array.isArray(candidate.plans) &&
     Array.isArray(candidate.categories) &&
-    typeof candidate.defaultConfiguration === 'object'
+    Array.isArray(candidate.shippingMethods) &&
+    typeof candidate.starterKit === 'object'
   );
 }

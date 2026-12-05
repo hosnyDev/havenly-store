@@ -54,6 +54,11 @@ export interface Product {
   variants?: Variant[];
   minQuantity?: number;
   maxQuantity?: number;
+  /**
+   * The product is added automatically (one unit) while any of these products is in
+   * the cart, and removed when none are. The Sense Hub uses this for the sensors.
+   */
+  requiredWith?: string[];
 }
 
 export interface Plan {
@@ -80,6 +85,25 @@ export interface Configuration {
   openStepId: string | null;
 }
 
+export interface ShippingMethod {
+  id: string;
+  label: string;
+  description: string;
+  minBusinessDays: number;
+  maxBusinessDays: number;
+  priceCents: Cents;
+  compareAtCents?: Cents;
+}
+
+/** A ready-made cart the shopper can add in one click ("The Essentials Kit"). */
+export interface StarterKit {
+  id: string;
+  title: string;
+  tagline: string;
+  quantities: Quantities;
+  planId: string | null;
+}
+
 export interface Catalog {
   version: number;
   currency: string;
@@ -88,8 +112,9 @@ export interface Catalog {
   categories: Category[];
   products: Product[];
   plans: Plan[];
-  shipping: { label: string; priceCents: Cents; compareAtCents?: Cents };
+  /** The first method is the default one shown in the cart. */
+  shippingMethods: ShippingMethod[];
   financing: { months: number };
   guarantee: { image: string; imageAlt: string; title: string; body: string };
-  defaultConfiguration: Configuration;
+  starterKit: StarterKit;
 }

@@ -3,18 +3,20 @@ import {
   type CatalogIndex,
   clampQuantity,
   findVariant,
+  isAutoManaged,
   quantityBounds,
   variantIdsOf,
 } from './catalogIndex.ts';
+import { applyRequirements } from './requirements.ts';
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /**
- * Coerces untrusted data (a saved system or the catalog's default) into a valid
- * configuration for the current catalog: unknown products, variants, plans and steps
- * are dropped, quantities are clamped and required products get their minimum.
+ * Coerces untrusted data (a saved cart or the starter kit) into a valid cart for the
+ * current catalog: unknown products, variants, plans and steps are dropped, quantities
+ * are clamped, products with a minimum get it and the "required with" rules apply.
  */
 export function sanitizeConfiguration(raw: unknown, index: CatalogIndex): Configuration {
   const source = isRecord(raw) ? raw : {};
@@ -23,6 +25,7 @@ export function sanitizeConfiguration(raw: unknown, index: CatalogIndex): Config
 
   const quantities: Quantities = {};
   index.catalog.products.forEach((product: Product) => {
+    if (isAutoManaged(product)) return; // decided by applyRequirements below
     const rawLines = isRecord(rawQuantities[product.id]) ? rawQuantities[product.id] : {};
     const lines: Record<string, number> = {};
     const variantIds = variantIdsOf(product);
@@ -32,7 +35,6 @@ export function sanitizeConfiguration(raw: unknown, index: CatalogIndex): Config
         lines[variantId] = clampQuantity(product, value);
       }
     });
-    // Required products (e.g. the hub) always carry their minimum quantity.
     const { min } = quantityBounds(product);
     if (min > 0 && !variantIds.some((variantId: string) => (lines[variantId] ?? 0) >= min)) {
       lines[variantIds[0]] = min;
@@ -49,16 +51,17 @@ export function sanitizeConfiguration(raw: unknown, index: CatalogIndex): Config
   });
 
   const planId =
-    typeof source.planId === 'string' && index.plansById.has(source.planId)
-      ? source.planId
-      : source.planId === null
-        ? null
-        : (index.catalog.defaultConfiguration.planId ?? null);
+    typeof source.planId === 'string' && index.plansById.has(source.planId) ? source.planId : null;
 
   const openStepId =
     typeof source.openStepId === 'string' && index.stepsById.has(source.openStepId)
       ? source.openStepId
       : null;
 
-  return { quantities, activeVariants, planId, openStepId };
+  return {
+    quantities: applyRequirements(quantities, index),
+    activeVariants,
+    planId,
+    openStepId,
+  };
 }

@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 import { BuilderAccordion } from './components/builder/BuilderAccordion';
 import { ReviewPanel } from './components/review/ReviewPanel';
 import { useCatalog } from './hooks/useCatalog';
-import { BundleProvider } from './state/BundleProvider';
+import { CartProvider } from './state/CartProvider';
 
 function LoadingState() {
   return (
@@ -65,9 +65,9 @@ export default function App() {
       {catalogState.status === 'loading' && <LoadingState />}
       {catalogState.status === 'error' && <ErrorState onRetry={catalogState.retry} />}
       {catalogState.status === 'ready' && (
-        <BundleProvider catalog={catalogState.catalog}>
+        <CartProvider catalog={catalogState.catalog}>
           <BundleBuilderPage />
-        </BundleProvider>
+        </CartProvider>
       )}
     </main>
   );

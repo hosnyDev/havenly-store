@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react';
 import type { Product, Step } from '../../types/catalog';
 import { cn } from '../../lib/cn';
-import { useBundle } from '../../state/bundleContext';
+import { useCart } from '../../state/cartContext';
 import { stepSelectedCount } from '../../domain/selectors';
 import { ChevronIcon, StepIcon } from '../ui/icons';
 import { PlanOptions } from './PlanOptions';
@@ -19,7 +19,7 @@ interface BuilderAccordionProps {
 }
 
 export function BuilderAccordion({ onReviewRequested }: BuilderAccordionProps) {
-  const { catalog, state, index, toggleStep, openStep } = useBundle();
+  const { catalog, cart: state, index, toggleStep, openStep } = useCart();
   const headerRefs = useRef(new Map<string, HTMLButtonElement>());
   const steps = catalog.steps;
 

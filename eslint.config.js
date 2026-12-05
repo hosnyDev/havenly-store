@@ -19,6 +19,10 @@ export default defineConfig([
       ecmaVersion: 2022,
       globals: globals.browser,
     },
+    rules: {
+      // `const { removed, ...rest } = obj` is the idiomatic way to drop a key immutably.
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+    },
   },
   {
     files: ['server/**/*.js', '*.config.js'],

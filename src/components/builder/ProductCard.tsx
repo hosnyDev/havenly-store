@@ -1,6 +1,6 @@
 import type { Product } from '../../types/catalog';
 import { cn } from '../../lib/cn';
-import { useBundle } from '../../state/bundleContext';
+import { useCart } from '../../state/cartContext';
 import { findVariant, quantityBounds } from '../../domain/catalogIndex';
 import { activeVariantId, productTotalQuantity, quantityOf } from '../../domain/selectors';
 import { Price } from '../ui/Price';
@@ -12,7 +12,7 @@ import { VariantSelector } from './VariantSelector';
  * image above text on tablet widths (as in the stacked Figma frame).
  */
 export function ProductCard({ product }: { product: Product }) {
-  const { state, setQuantity, selectVariant } = useBundle();
+  const { cart: state, setQuantity, selectVariant } = useCart();
 
   const variantId = activeVariantId(state, product);
   const variant = findVariant(product, variantId);

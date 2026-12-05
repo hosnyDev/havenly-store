@@ -1,6 +1,6 @@
 import type { Plan, PlanStep } from '../../types/catalog';
 import { cn } from '../../lib/cn';
-import { useBundle } from '../../state/bundleContext';
+import { useCart } from '../../state/cartContext';
 import { PlanShieldIcon } from '../ui/icons';
 import { Price } from '../ui/Price';
 
@@ -23,7 +23,7 @@ const optionClass = (isSelected: boolean) =>
 
 /** Single choice between monitoring plans, rendered as radio cards. */
 export function PlanOptions({ step }: { step: PlanStep }) {
-  const { state, index, selectPlan } = useBundle();
+  const { cart: state, index, selectPlan } = useCart();
   const plans = step.planIds
     .map((planId: string) => index.plansById.get(planId))
     .filter((plan: Plan | undefined): plan is Plan => Boolean(plan));

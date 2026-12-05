@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useMemo, useRef } from 'react';
 import { formatCents } from '../../lib/money';
 import { cn } from '../../lib/cn';
-import { useBundle } from '../../state/bundleContext';
+import { useCart } from '../../state/cartContext';
 import {
   type ReviewGroup,
   type ReviewLine,
@@ -20,7 +20,6 @@ import {
   reviewNameClass,
   reviewPriceClass,
 } from './ReviewLineItem';
-import { SaveForLater } from './SaveForLater';
 
 const groupClass = 'flex flex-col gap-2 border-t border-line pt-[15px]';
 const groupLabelClass = 'text-xs leading-4 font-normal tracking-[0.36px] text-subtle uppercase';
@@ -31,7 +30,7 @@ interface ReviewPanelProps {
 }
 
 export function ReviewPanel({ headingRef }: ReviewPanelProps) {
-  const { state, index, catalog, setQuantity } = useBundle();
+  const { cart: state, index, catalog, setQuantity } = useCart();
   const groups = useMemo(() => reviewGroups(state, index), [state, index]);
   const plan = selectedPlan(state, index);
   const summary = useMemo(() => totals(state, index), [state, index]);
@@ -146,12 +145,12 @@ export function ReviewPanel({ headingRef }: ReviewPanelProps) {
                   <TruckIcon className="size-[29px] text-success" />
                 </span>
                 <span className={cn('min-w-0 flex-1', reviewNameClass)}>
-                  {catalog.shipping.label}
+                  {summary.shippingMethod.label}
                 </span>
               </p>
               <Price
-                priceCents={catalog.shipping.priceCents}
-                compareAtCents={catalog.shipping.compareAtCents}
+                priceCents={summary.shippingMethod.priceCents}
+                compareAtCents={summary.shippingMethod.compareAtCents}
                 className={reviewPriceClass}
                 compareClassName={reviewCompareClass}
                 priceClassName={reviewActivePriceClass}
@@ -222,8 +221,6 @@ export function ReviewPanel({ headingRef }: ReviewPanelProps) {
               <CheckoutButton totalCents={summary.totalCents} disabled={isEmpty} />
             </div>
           </div>
-
-          <SaveForLater />
         </div>
       </div>
     </aside>

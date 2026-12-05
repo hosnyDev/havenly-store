@@ -2,7 +2,17 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
+import { createCartReducer, emptyCart } from './domain/cart';
+import { buildCatalogIndex } from './domain/catalogIndex';
+import { CART_STORAGE_KEY, serializeCart } from './state/persistence';
 import { catalog } from './test/fixtures';
+
+/** Starts the app with the Essentials Kit already in the (autosaved) cart. */
+function seedStarterKit() {
+  const index = buildCatalogIndex(catalog);
+  const cart = createCartReducer(index)(emptyCart(index), { type: 'addStarterKit' });
+  window.localStorage.setItem(CART_STORAGE_KEY, serializeCart(cart, index));
+}
 
 function mockCatalogApi() {
   vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
@@ -34,6 +44,7 @@ function displayedQuantity(group: HTMLElement | null) {
 
 beforeEach(() => {
   mockCatalogApi();
+  seedStarterKit();
   // jsdom doesn't implement these.
   Element.prototype.scrollIntoView = vi.fn();
   window.matchMedia = vi.fn().mockReturnValue({ matches: true }) as typeof window.matchMedia;
@@ -122,24 +133,19 @@ describe('bundle builder', () => {
     expect(plan).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('restores a saved system exactly after a reload', async () => {
+  it('autosaves the cart and restores it exactly after a reload', async () => {
     const { user, view, card } = await renderApp();
     const camCard = card('Wyze Cam v4');
     await user.click(within(camCard).getByRole('radio', { name: 'Black' }));
     await user.click(within(camCard).getByRole('button', { name: 'Add one Wyze Cam v4, Black' }));
     await user.click(stepHeader('choose your sensors'));
-    await user.click(screen.getByRole('button', { name: 'Save my system for later' }));
-    expect(screen.getByRole('status')).toHaveTextContent(/saved!/i);
 
-    // "Leave" without saving the next change, then come back.
-    await user.click(within(camCard).getByRole('button', { name: 'Add one Wyze Cam v4, Black' }));
     view.unmount();
     const { review, card: cardAgain } = await renderApp();
 
     expect(stepHeader('choose your sensors')).toHaveAttribute('aria-expanded', 'true');
     expect(within(cardAgain('Wyze Cam v4')).getByRole('radio', { name: 'Black' })).toBeChecked();
     expect(displayedQuantity(reviewQuantity(review, 'Wyze Cam v4, Black'))).toBe('1');
-    expect(review).toHaveTextContent(/welcome back/i);
   });
 
   it('shows an error with a retry when the catalog fails to load', async () => {

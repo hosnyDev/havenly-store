@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "currency": "USD",
   "locale": "en-US",
   "steps": [
@@ -44,9 +44,18 @@
     }
   ],
   "categories": [
-    { "id": "cameras", "label": "Cameras" },
-    { "id": "sensors", "label": "Sensors" },
-    { "id": "accessories", "label": "Accessories" }
+    {
+      "id": "cameras",
+      "label": "Cameras"
+    },
+    {
+      "id": "sensors",
+      "label": "Sensors"
+    },
+    {
+      "id": "accessories",
+      "label": "Accessories"
+    }
   ],
   "products": [
     {
@@ -171,12 +180,12 @@
       "categoryId": "sensors",
       "title": "Wyze Sense Hub",
       "reviewTitle": "Wyze Sense Hub (Required)",
-      "description": "Connects your Wyze Sense sensors to the app. Required, and free with your system.",
+      "description": "Connects your Wyze Sense sensors to the app. Included free whenever your cart has a sensor.",
       "image": "/images/products/wyze-sense-hub.webp",
       "priceCents": 0,
       "compareAtCents": 2992,
-      "minQuantity": 1,
-      "maxQuantity": 1
+      "maxQuantity": 1,
+      "requiredWith": ["wyze-sense-motion-sensor"]
     },
     {
       "id": "wyze-microsd-256gb",
@@ -208,11 +217,25 @@
       "interval": "mo"
     }
   ],
-  "shipping": {
-    "label": "Fast Shipping",
-    "priceCents": 0,
-    "compareAtCents": 599
-  },
+  "shippingMethods": [
+    {
+      "id": "standard",
+      "label": "Fast Shipping",
+      "description": "Free on every order",
+      "minBusinessDays": 3,
+      "maxBusinessDays": 5,
+      "priceCents": 0,
+      "compareAtCents": 599
+    },
+    {
+      "id": "express",
+      "label": "Express Shipping",
+      "description": "For when it can’t wait",
+      "minBusinessDays": 1,
+      "maxBusinessDays": 2,
+      "priceCents": 1499
+    }
+  ],
   "financing": {
     "months": 12
   },
@@ -222,16 +245,27 @@
     "title": "30-day hassle-free returns",
     "body": "If you're not totally in love with the product, we will refund you 100%."
   },
-  "defaultConfiguration": {
+  "starterKit": {
+    "id": "essentials",
+    "title": "The Essentials Kit",
+    "tagline": "Indoor and outdoor cameras, motion sensors, local backup and smart alerts. Everything a typical home needs on day one.",
     "quantities": {
-      "wyze-cam-v4": { "white": 1 },
-      "wyze-cam-pan-v3": { "white": 2 },
-      "wyze-sense-motion-sensor": { "default": 2 },
-      "wyze-sense-hub": { "default": 1 },
-      "wyze-microsd-256gb": { "default": 2 }
+      "wyze-cam-v4": {
+        "white": 1
+      },
+      "wyze-cam-pan-v3": {
+        "white": 2
+      },
+      "wyze-sense-motion-sensor": {
+        "default": 2
+      },
+      "wyze-sense-hub": {
+        "default": 1
+      },
+      "wyze-microsd-256gb": {
+        "default": 2
+      }
     },
-    "activeVariants": {},
-    "planId": "cam-unlimited",
-    "openStepId": "cameras"
+    "planId": "cam-unlimited"
   }
 }

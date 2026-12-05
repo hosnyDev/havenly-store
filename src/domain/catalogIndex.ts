@@ -1,4 +1,4 @@
-import type { Catalog, Plan, Product, Step, Variant } from '../types/catalog.ts';
+import type { Catalog, Plan, Product, ShippingMethod, Step, Variant } from '../types/catalog.ts';
 
 /** Variant id used for products that have no colour options. */
 export const DEFAULT_VARIANT_ID = 'default';
@@ -11,6 +11,7 @@ export interface CatalogIndex {
   productsById: Map<string, Product>;
   plansById: Map<string, Plan>;
   stepsById: Map<string, Step>;
+  shippingMethodsById: Map<string, ShippingMethod>;
 }
 
 export function buildCatalogIndex(catalog: Catalog): CatalogIndex {
@@ -19,6 +20,9 @@ export function buildCatalogIndex(catalog: Catalog): CatalogIndex {
     productsById: new Map(catalog.products.map((product: Product) => [product.id, product])),
     plansById: new Map(catalog.plans.map((plan: Plan) => [plan.id, plan])),
     stepsById: new Map(catalog.steps.map((step: Step) => [step.id, step])),
+    shippingMethodsById: new Map(
+      catalog.shippingMethods.map((method: ShippingMethod) => [method.id, method]),
+    ),
   };
 }
 
@@ -43,4 +47,24 @@ export function clampQuantity(product: Product, quantity: number): number {
   const { min, max } = quantityBounds(product);
   if (!Number.isFinite(quantity)) return min;
   return Math.min(max, Math.max(min, Math.trunc(quantity)));
+}
+
+/** True for a valid (product, variant) pair: a listed colour, or "default" for products without colours. */
+export function isValidVariant(product: Product, variantId: string): boolean {
+  return product.variants?.length
+    ? Boolean(findVariant(product, variantId))
+    : variantId === DEFAULT_VARIANT_ID;
+}
+
+/** Products whose quantity follows a rule instead of the shopper (see `requiredWith`). */
+export function isAutoManaged(product: Product): boolean {
+  return Boolean(product.requiredWith?.length);
+}
+
+/** The chosen shipping method, falling back to the catalog's first (default) one. */
+export function shippingMethodOf(index: CatalogIndex, methodId?: string | null): ShippingMethod {
+  const method = methodId ? index.shippingMethodsById.get(methodId) : undefined;
+  const fallback = index.catalog.shippingMethods[0];
+  if (!method && !fallback) throw new Error('The catalog has no shipping methods.');
+  return method ?? fallback;
 }
