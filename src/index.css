@@ -82,25 +82,6 @@
       transform: translateY(-8px);
     }
   }
-
-  /* Legacy tokens used by the bundle builder until it's restyled. */
-  --color-brand: #3366ff;
-  --color-brand-dark: #1f4fe0;
-  --color-panel: #f4f6fb;
-  --color-ink-soft: #0c1530;
-  --color-muted: #48536f;
-  --color-slate: #616c8a;
-  --color-subtle: #616c8a;
-  --color-rule: #c9d1e3;
-  --color-sale: #d02a40;
-  --color-price: #48536f;
-  --color-link: #1f4fe0;
-  --color-chip-border: #d5dbe8;
-  --color-chip-active: #ebf0ff;
-  --color-stepper: #f4f6fb;
-  --color-stepper-border: #e2e7f1;
-  --color-stepper-icon: #48536f;
-  --color-stepper-disabled: #eef1f6;
 }
 
 @layer base {

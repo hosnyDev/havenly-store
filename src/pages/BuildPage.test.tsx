@@ -55,12 +55,12 @@ describe('bundle builder', () => {
     expect(cameras).toHaveTextContent('2 selected');
     expect(stepHeader('choose your plan')).toHaveAttribute('aria-expanded', 'false');
 
-    for (const heading of ['Cameras', 'Sensors', 'Accessories', 'Plan']) {
-      expect(within(review).getByRole('heading', { name: new RegExp(heading) })).toBeVisible();
+    for (const heading of ['Cameras', 'Sensors', 'Accessories', 'Monitoring plan']) {
+      expect(within(review).getByRole('heading', { name: heading })).toBeVisible();
     }
-    expect(within(review).getByText('Wyze Sense Hub (Required)')).toBeVisible();
+    expect(within(review).getByText(/included free with your sensors/i)).toBeVisible();
     expect(review).toHaveTextContent('$209.87');
-    expect(review).toHaveTextContent('Congrats! You’re saving $50.92');
+    expect(review).toHaveTextContent('You’re saving $50.92');
   });
 
   it('keeps card and review steppers in sync and recalculates the total', async () => {

@@ -1,23 +1,23 @@
+import { Link } from 'react-router';
 import type { Product } from '../../types/catalog';
 import { cn } from '../../lib/cn';
 import { useCart } from '../../state/cartContext';
-import { findVariant, quantityBounds } from '../../domain/catalogIndex';
+import { findVariant, isAutoManaged, quantityBounds } from '../../domain/catalogIndex';
 import { activeVariantId, productTotalQuantity, quantityOf } from '../../domain/selectors';
+import { ProductImage } from '../product/ProductImage';
+import { VariantSwatches } from '../product/VariantSwatches';
+import { Icon } from '../ui/Icon';
 import { Price } from '../ui/Price';
 import { QuantityStepper } from '../ui/QuantityStepper';
-import { VariantSelector } from './VariantSelector';
 
-/**
- * Layout: image beside text on phones and desktop (as in the main Figma frame),
- * image above text on tablet widths (as in the stacked Figma frame).
- */
+/** Builder card: its stepper edits the cart directly, for the active colour. */
 export function ProductCard({ product }: { product: Product }) {
-  const { cart: state, setQuantity, selectVariant } = useCart();
-
-  const variantId = activeVariantId(state, product);
+  const { cart, setQuantity } = useCart();
+  const variantId = activeVariantId(cart, product);
   const variant = findVariant(product, variantId);
-  const quantity = quantityOf(state, product.id, variantId);
-  const isSelected = productTotalQuantity(state, product) > 0;
+  const quantity = quantityOf(cart, product.id, variantId);
+  const isSelected = productTotalQuantity(cart, product) > 0;
+  const isLocked = isAutoManaged(product);
   const { min, max } = quantityBounds(product);
   const itemLabel = variant ? `${product.title}, ${variant.label}` : product.title;
   const titleId = `product-${product.id}-title`;
@@ -26,76 +26,76 @@ export function ProductCard({ product }: { product: Product }) {
     <article
       aria-labelledby={titleId}
       className={cn(
-        'flex h-full items-center gap-[19px] rounded-[10px] bg-white p-[11px] transition-shadow',
-        'sm:flex-col sm:items-stretch sm:px-[11px] sm:py-[15px]',
-        'xl:flex-row xl:items-center xl:p-[11px]',
-        isSelected && 'ring-2 ring-brand/70 ring-inset',
+        'relative flex h-full flex-col gap-4 rounded-3xl bg-white p-4 ring-1 transition',
+        isSelected
+          ? 'shadow-[0_12px_30px_-18px_rgb(51_102_255/0.7)] ring-2 ring-accent'
+          : 'ring-line hover:ring-ink/20',
       )}
     >
-      <div className="relative h-[137px] w-[101px] shrink-0 sm:h-[146px] sm:w-full xl:h-[137px] xl:w-[101px]">
-        <img
+      {isSelected && (
+        <span className="absolute top-6 right-6 z-10 grid size-7 place-items-center rounded-full bg-accent text-white shadow-glow">
+          <Icon name="check" className="size-3.5" />
+          <span className="sr-only">In your system</span>
+        </span>
+      )}
+      <div className="relative shrink-0">
+        <ProductImage
           src={variant?.image ?? product.image}
           alt={itemLabel}
-          width={101}
-          height={137}
-          loading="lazy"
-          className="size-full rounded-[5px] bg-white object-cover sm:object-contain xl:object-cover"
+          className="h-44 w-full rounded-2xl"
+          imgClassName="p-5"
         />
         {product.badge && (
-          <span className="absolute top-0 left-0 rounded-[10px] bg-brand px-1.5 py-0.5 text-xs leading-[14.7px] font-semibold text-white">
+          <span className="absolute top-3 left-3 rounded-full bg-night-900 px-2.5 py-0.5 text-xs font-bold text-glow">
             {product.badge}
           </span>
         )}
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-2.5 self-stretch xl:justify-center">
-        <div className="flex flex-col gap-2">
-          <h3
-            id={titleId}
-            className="text-base leading-4 font-semibold tracking-[0.6px] text-ink-soft sm:text-lg sm:leading-[18px] xl:text-base xl:leading-4"
-          >
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <div>
+          <h3 id={titleId} className="text-base font-bold text-ink sm:text-[17px]">
             {product.title}
           </h3>
-          <p className="text-xs leading-[15.6px] font-medium tracking-[0.6px] text-ink-soft/75 sm:text-sm sm:leading-[18.2px] xl:text-xs xl:leading-[15.6px]">
+          <p className="mt-1 text-sm leading-snug text-ink-muted">
             {product.description}{' '}
-            {product.learnMoreUrl && (
-              <a
-                href={product.learnMoreUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link underline underline-offset-2 hover:text-brand"
-              >
-                Learn More
-                <span className="sr-only"> about {product.title} (opens in a new tab)</span>
-              </a>
-            )}
+            <Link
+              to={`/products/${product.id}`}
+              className="font-semibold whitespace-nowrap text-accent-strong hover:underline"
+            >
+              Learn more<span className="sr-only"> about {product.title}</span>
+            </Link>
           </p>
         </div>
 
-        {product.variants && product.variants.length > 0 && (
-          <VariantSelector
-            product={product}
-            variants={product.variants}
-            activeVariantId={variantId}
-            onSelect={(id: string) => selectVariant(product.id, id)}
-          />
-        )}
+        <VariantSwatches
+          product={product}
+          size="md"
+          className="[&_img]:size-6 [&_label>span]:py-1 [&_label>span]:text-[13px]"
+        />
 
-        <div className="flex items-center justify-between gap-2.5 sm:mt-auto xl:mt-0">
-          <QuantityStepper
-            size="md"
-            value={quantity}
-            min={min}
-            max={max}
-            itemLabel={itemLabel}
-            onChange={(next: number) => setQuantity(product.id, variantId, next)}
-          />
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+          {isLocked ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-3 py-1.5 text-[13px] font-semibold text-success">
+              <Icon name="check" className="size-4" />
+              {quantity > 0 ? 'Included with your sensors' : 'Free with any sensor'}
+            </span>
+          ) : (
+            <QuantityStepper
+              size="sm"
+              value={quantity}
+              min={min}
+              max={max}
+              itemLabel={itemLabel}
+              onChange={(next: number) => setQuantity(product.id, variantId, next)}
+            />
+          )}
           <Price
             priceCents={product.priceCents}
             compareAtCents={product.compareAtCents}
-            className="flex-col items-end gap-[3px] text-right text-base leading-4 tracking-[0.6px] sm:flex-row sm:flex-wrap sm:justify-end xl:flex-col xl:flex-nowrap"
-            compareClassName="text-sale"
-            priceClassName="text-price"
+            className="items-baseline gap-2"
+            compareClassName="text-[13px] text-ink-subtle"
+            priceClassName="text-base font-bold text-ink"
           />
         </div>
       </div>

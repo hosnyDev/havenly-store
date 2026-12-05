@@ -3,7 +3,9 @@ import type { Product, Step } from '../../types/catalog';
 import { cn } from '../../lib/cn';
 import { useCart } from '../../state/cartContext';
 import { stepSelectedCount } from '../../domain/selectors';
-import { ChevronIcon, StepIcon } from '../ui/icons';
+import { buttonClass } from '../ui/Button';
+import { Icon } from '../ui/Icon';
+import { StepIcon } from '../ui/icons';
 import { PlanOptions } from './PlanOptions';
 import { ProductCard } from './ProductCard';
 
@@ -14,12 +16,12 @@ function prefersReducedMotion(): boolean {
 }
 
 interface BuilderAccordionProps {
-  /** Called by the last step's button, which leads to the review panel. */
+  /** Called by the last step's button, which leads to the summary. */
   onReviewRequested: () => void;
 }
 
 export function BuilderAccordion({ onReviewRequested }: BuilderAccordionProps) {
-  const { catalog, cart: state, index, toggleStep, openStep } = useCart();
+  const { catalog, cart, index, toggleStep, openStep } = useCart();
   const headerRefs = useRef(new Map<string, HTMLButtonElement>());
   const steps = catalog.steps;
 
@@ -40,10 +42,10 @@ export function BuilderAccordion({ onReviewRequested }: BuilderAccordionProps) {
   );
 
   return (
-    <div className="flex flex-col gap-[5px] sm:gap-[13px]">
+    <div className="flex flex-col gap-4">
       {steps.map((step: Step, position: number) => {
-        const isOpen = state.openStepId === step.id;
-        const count = stepSelectedCount(state, step, index);
+        const isOpen = cart.openStepId === step.id;
+        const count = stepSelectedCount(cart, step, index);
         const nextStep = steps[position + 1];
         const headerId = `step-${step.id}-header`;
         const panelId = `step-${step.id}-panel`;
@@ -52,8 +54,8 @@ export function BuilderAccordion({ onReviewRequested }: BuilderAccordionProps) {
           <section
             key={step.id}
             className={cn(
-              'transition-colors duration-300 motion-reduce:transition-none',
-              isOpen ? 'bg-panel pt-[15px] sm:rounded-[10px]' : 'bg-transparent',
+              'rounded-[2rem] bg-white ring-1 transition-shadow duration-300',
+              isOpen ? 'shadow-card ring-line/70' : 'ring-line hover:shadow-card',
             )}
           >
             <h2>
@@ -67,43 +69,56 @@ export function BuilderAccordion({ onReviewRequested }: BuilderAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleStep(step.id)}
-                className="group flex w-full scroll-mt-4 flex-col gap-[5px] text-left focus-visible:outline-offset-[-2px]"
+                className="group flex w-full scroll-mt-28 items-center gap-3 rounded-[2rem] p-4 text-left sm:gap-4 sm:p-6"
               >
                 <span
                   className={cn(
-                    'px-[15px] leading-none font-medium tracking-[1.6px] text-muted uppercase',
-                    isOpen ? 'text-xs' : 'text-[10px] sm:text-xs xl:text-[10px]',
+                    'grid size-11 shrink-0 place-items-center rounded-2xl transition sm:size-12',
+                    isOpen
+                      ? 'bg-accent text-white'
+                      : count > 0
+                        ? 'bg-accent-soft text-accent'
+                        : 'bg-canvas text-ink-muted',
                   )}
                 >
-                  Step {position + 1} of {steps.length}
+                  <StepIcon name={step.icon} className="size-6" />
                 </span>{' '}
-                <span
-                  className={cn(
-                    'flex w-full items-center justify-between gap-2 border-t-[0.5px] border-rule px-[15px] pt-5',
-                    isOpen ? 'pb-[15px]' : 'border-b-[0.5px] pb-5',
-                  )}
-                >
-                  <span className="flex min-w-0 items-center gap-2">
-                    <StepIcon
-                      name={step.icon}
-                      className="size-5 shrink-0 text-slate sm:size-[30px] xl:size-[26px]"
-                    />
-                    <span className="text-lg leading-[18px] font-semibold text-ink transition-colors group-hover:text-brand sm:text-[28px] sm:leading-7 xl:text-[22px] xl:leading-[22px]">
-                      {step.title}
-                    </span>
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="text-xs font-bold tracking-[0.14em] text-ink-subtle uppercase">
+                    Step {position + 1} of {steps.length}
                   </span>{' '}
-                  <span className="flex shrink-0 items-center gap-1 text-brand">
+                  <span className="text-lg leading-tight font-bold text-ink transition group-hover:text-accent-strong sm:text-xl">
+                    {step.title}
+                  </span>
+                  {/* Phones: the count sits under the title so the title has room. */}
+                  {(isOpen || count > 0) && (
                     <span
                       className={cn(
-                        'text-sm leading-4 font-medium whitespace-nowrap',
-                        // Collapsed steps show their count on phones only (per the mobile design).
-                        !isOpen && (count > 0 ? 'sm:hidden' : 'hidden'),
+                        'text-[13px] font-semibold sm:hidden',
+                        count > 0 ? 'text-success' : 'text-ink-subtle',
                       )}
                     >
                       {count} selected
                     </span>
-                    <ChevronIcon direction={isOpen ? 'up' : 'down'} className="size-3" />
-                  </span>
+                  )}
+                </span>{' '}
+                <span
+                  className={cn(
+                    'hidden shrink-0 rounded-full px-3 py-1 text-sm font-semibold whitespace-nowrap sm:inline-flex',
+                    count > 0 ? 'bg-success-soft text-success' : 'bg-canvas text-ink-subtle',
+                    !isOpen && count === 0 && 'sm:hidden',
+                  )}
+                >
+                  {count} selected
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'grid size-9 shrink-0 place-items-center rounded-full bg-canvas text-ink transition duration-300',
+                    isOpen && 'rotate-180',
+                  )}
+                >
+                  <Icon name="chevronDown" className="size-4" />
                 </span>
               </button>
             </h2>
@@ -119,19 +134,16 @@ export function BuilderAccordion({ onReviewRequested }: BuilderAccordionProps) {
               )}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="flex flex-col items-center gap-[15px] px-[15px] pb-5">
+                <div className="flex flex-col gap-5 px-4 pt-1 pb-5 sm:px-6 sm:pb-6">
                   {step.kind === 'products' ? (
-                    <ul className="flex w-full flex-col gap-[15px] sm:flex-row sm:flex-wrap sm:justify-center">
+                    <ul className="grid gap-4 md:grid-cols-2">
                       {step.productIds
                         .map((productId: string) => index.productsById.get(productId))
                         .filter((product: Product | undefined): product is Product =>
                           Boolean(product),
                         )
                         .map((product: Product) => (
-                          <li
-                            key={product.id}
-                            className="sm:basis-[calc((100%-15px)/2)] md:basis-[calc((100%-30px)/3)] lg:basis-[calc((100%-45px)/4)] xl:basis-[calc((100%-15px)/2)]"
-                          >
+                          <li key={product.id}>
                             <ProductCard product={product} />
                           </li>
                         ))}
@@ -143,9 +155,10 @@ export function BuilderAccordion({ onReviewRequested }: BuilderAccordionProps) {
                   <button
                     type="button"
                     onClick={() => (nextStep ? goToStep(nextStep.id) : onReviewRequested())}
-                    className="rounded-[7px] border border-brand px-6 py-[5px] text-lg leading-6 font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
+                    className={buttonClass('dark', 'md', 'self-end')}
                   >
                     {step.nextLabel}
+                    <Icon name="arrowRight" className="size-4" />
                   </button>
                 </div>
               </div>

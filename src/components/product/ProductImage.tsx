@@ -20,13 +20,13 @@ export function ProductImage({
   loading = 'lazy',
 }: ProductImageProps) {
   return (
-    <div className={cn('relative grid place-items-center overflow-hidden bg-canvas', className)}>
+    <div className={cn('relative overflow-hidden bg-canvas', className)}>
       <img
         src={src}
         alt={alt}
         loading={loading}
         decoding="async"
-        className={cn('size-full object-contain mix-blend-multiply', imgClassName)}
+        className={cn('absolute inset-0 size-full object-contain mix-blend-multiply', imgClassName)}
       />
     </div>
   );
