@@ -13,6 +13,7 @@ export const company = {
     support: 'support@havenly.example',
     press: 'press@havenly.example',
     partners: 'partners@havenly.example',
+    careers: 'careers@havenly.example',
   },
   address: {
     line1: '88 Lantern Way, Suite 300',

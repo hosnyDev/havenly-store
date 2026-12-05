@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router';
 import { CheckoutLayout } from './app/CheckoutLayout';
 import { RootLayout } from './app/RootLayout';
 import { StoreLayout } from './app/StoreLayout';
+import { AboutPage } from './pages/AboutPage';
 import { BuildPage } from './pages/BuildPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
@@ -27,6 +28,7 @@ export const routes: RouteObject[] = [
           { path: 'products/:productId', element: <ProductPage /> },
           { path: 'build', element: <BuildPage /> },
           { path: 'cart', element: <CartPage /> },
+          { path: 'about', element: <AboutPage /> },
           { path: 'orders/:orderNumber', element: <OrderConfirmationPage /> },
           { path: 'track', element: <TrackOrderPage /> },
           { path: '*', element: <NotFoundPage /> },
