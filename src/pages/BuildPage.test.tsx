@@ -1,17 +1,8 @@
 import { screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createCartReducer, emptyCart } from '../domain/cart';
-import { buildCatalogIndex } from '../domain/catalogIndex';
-import { CART_STORAGE_KEY, serializeCart } from '../state/persistence';
 import { catalog } from '../test/fixtures';
 import { renderRoute } from '../test/renderRoute';
-
-/** Starts the app with the Essentials Kit already in the (autosaved) cart. */
-function seedStarterKit() {
-  const index = buildCatalogIndex(catalog);
-  const cart = createCartReducer(index)(emptyCart(index), { type: 'addStarterKit' });
-  window.localStorage.setItem(CART_STORAGE_KEY, serializeCart(cart, index));
-}
+import { seedStarterKit } from '../test/seed';
 
 function mockCatalogApi() {
   vi.spyOn(globalThis, 'fetch').mockImplementation(async () =>
