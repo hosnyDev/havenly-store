@@ -44,7 +44,7 @@ export function ReviewLineItem({ line, onQuantityChange }: ReviewLineItemProps) 
           )}
         </p>
         <QuantityStepper
-          appearance="review"
+          size="sm"
           value={line.quantity}
           min={min}
           max={max}

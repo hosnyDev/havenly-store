@@ -2,6 +2,7 @@ import { Outlet, ScrollRestoration } from 'react-router';
 import { LogoMark } from '../components/layout/Logo';
 import { buttonClass } from '../components/ui/Button';
 import { useCatalog } from '../hooks/useCatalog';
+import { CartDrawerProvider } from '../state/CartDrawerProvider';
 import { CartProvider } from '../state/CartProvider';
 
 function FullPageLoader() {
@@ -39,7 +40,9 @@ export function RootLayout() {
       {catalogState.status === 'error' && <FullPageError onRetry={catalogState.retry} />}
       {catalogState.status === 'ready' && (
         <CartProvider catalog={catalogState.catalog}>
-          <Outlet />
+          <CartDrawerProvider>
+            <Outlet />
+          </CartDrawerProvider>
         </CartProvider>
       )}
     </>

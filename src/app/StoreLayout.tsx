@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router';
+import { CartDrawer } from '../components/cart/CartDrawer';
 import { Footer } from '../components/layout/Footer';
 import { AnnouncementBar, Header } from '../components/layout/Header';
 import { RouteFocus } from '../components/layout/RouteFocus';
@@ -14,6 +15,7 @@ export function StoreLayout() {
         <Outlet />
       </main>
       <Footer />
+      <CartDrawer />
       <RouteFocus />
     </div>
   );

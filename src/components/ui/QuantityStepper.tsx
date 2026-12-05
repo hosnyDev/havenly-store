@@ -1,6 +1,5 @@
 import { type FocusEvent, useState } from 'react';
 import { cn } from '../../lib/cn';
-import { MinusIcon, PlusIcon } from './icons';
 
 interface QuantityStepperProps {
   value: number;
@@ -9,8 +8,7 @@ interface QuantityStepperProps {
   onChange: (next: number) => void;
   /** What is being counted, e.g. "Wyze Cam v4, White". Used in accessible labels. */
   itemLabel: string;
-  /** "card" is the product-card style, "review" the compact review-panel style. */
-  appearance: 'card' | 'review';
+  size?: 'sm' | 'md';
   className?: string;
 }
 
@@ -24,28 +22,22 @@ export function QuantityStepper({
   max,
   onChange,
   itemLabel,
-  appearance,
+  size = 'md',
   className,
 }: QuantityStepperProps) {
   // Only the stepper being operated announces its value; the same quantity is often
-  // shown by a second stepper (card + review line) and both would otherwise speak.
+  // shown by a second stepper (card + cart line) and both would otherwise speak.
   const [hasFocus, setHasFocus] = useState(false);
   const canDecrease = value > min;
   const canIncrease = value < max;
-  const isCard = appearance === 'card';
+  const isSmall = size === 'sm';
 
   const buttonClass = (enabled: boolean) =>
     cn(
-      // The visible button is 20px; the ::before expands the hit area to 36px.
-      'relative grid size-5 shrink-0 place-items-center rounded-[4px] transition-colors',
-      'before:absolute before:-inset-2 before:content-[""]',
-      isCard
-        ? enabled
-          ? 'bg-stepper text-stepper-icon hover:bg-[#e2e8ee]'
-          : 'cursor-not-allowed bg-white text-line ring-2 ring-stepper-border ring-inset'
-        : enabled
-          ? 'bg-white text-price hover:bg-stepper'
-          : 'cursor-not-allowed bg-stepper-disabled text-price ring-1 ring-line ring-inset',
+      'relative grid shrink-0 place-items-center rounded-full transition',
+      // Small buttons get an invisible ring so the touch target stays 40px.
+      isSmall ? 'size-8 before:absolute before:-inset-1 before:content-[""]' : 'size-10',
+      enabled ? 'text-ink hover:bg-canvas active:bg-line' : 'cursor-not-allowed text-ink/25',
     );
 
   return (
@@ -57,8 +49,7 @@ export function QuantityStepper({
         if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
       }}
       className={cn(
-        'inline-flex shrink-0 items-center',
-        isCard ? 'gap-2.5 py-1' : 'w-[72px] justify-between py-1',
+        'inline-flex shrink-0 items-center rounded-full bg-white ring-1 ring-line',
         className,
       )}
     >
@@ -69,14 +60,16 @@ export function QuantityStepper({
         aria-disabled={!canDecrease}
         onClick={() => canDecrease && onChange(value - 1)}
       >
-        <MinusIcon className="h-2.5 w-2" />
+        <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5">
+          <path d="M3 8h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
       </button>
       <span
         aria-live={hasFocus ? 'polite' : 'off'}
         aria-atomic="true"
         className={cn(
-          'min-w-[11px] text-center text-ink tabular',
-          isCard ? 'text-base leading-5 font-medium' : 'text-sm leading-4 font-semibold',
+          'min-w-6 text-center font-semibold text-ink tabular',
+          isSmall ? 'text-sm' : 'text-base',
         )}
       >
         <span className="sr-only">Quantity: </span>
@@ -89,7 +82,9 @@ export function QuantityStepper({
         aria-disabled={!canIncrease}
         onClick={() => canIncrease && onChange(value + 1)}
       >
-        <PlusIcon className="size-2" />
+        <svg viewBox="0 0 16 16" aria-hidden="true" className="size-3.5">
+          <path d="M3 8h10M8 3v10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
       </button>
     </div>
   );

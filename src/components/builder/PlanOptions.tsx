@@ -2,15 +2,8 @@ import type { Plan, PlanStep } from '../../types/catalog';
 import { cn } from '../../lib/cn';
 import { useCart } from '../../state/cartContext';
 import { PlanShieldIcon } from '../ui/icons';
+import { PlanName } from '../ui/PlanName';
 import { Price } from '../ui/Price';
-
-export function PlanName({ plan, className }: { plan: Plan; className?: string }) {
-  return (
-    <span className={cn('font-bold text-black', className)}>
-      {plan.brand} <span className="text-brand">{plan.tier}</span>
-    </span>
-  );
-}
 
 const optionClass = (isSelected: boolean) =>
   cn(

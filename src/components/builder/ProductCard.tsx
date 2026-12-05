@@ -83,7 +83,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="flex items-center justify-between gap-2.5 sm:mt-auto xl:mt-0">
           <QuantityStepper
-            appearance="card"
+            size="md"
             value={quantity}
             min={min}
             max={max}

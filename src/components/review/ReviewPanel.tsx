@@ -11,7 +11,7 @@ import {
 } from '../../domain/selectors';
 import { PlanShieldIcon, TruckIcon } from '../ui/icons';
 import { Price } from '../ui/Price';
-import { PlanName } from '../builder/PlanOptions';
+import { PlanName } from '../ui/PlanName';
 import { CheckoutButton } from './CheckoutButton';
 import {
   ReviewLineItem,

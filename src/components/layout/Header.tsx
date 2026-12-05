@@ -6,6 +6,7 @@ import { company } from '../../content/company';
 import { navItems } from '../../content/navigation';
 import { cartItemCount } from '../../domain/selectors';
 import { useCart } from '../../state/cartContext';
+import { useCartDrawer } from '../../state/cartDrawerContext';
 import { buttonClass } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { Sheet } from '../ui/Sheet';
@@ -34,10 +35,13 @@ export function AnnouncementBar() {
 
 function CartButton() {
   const { cart } = useCart();
+  const { open } = useCartDrawer();
   const count = cartItemCount(cart);
   return (
-    <Link
-      to="/cart"
+    <button
+      type="button"
+      onClick={open}
+      aria-haspopup="dialog"
       aria-label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}
       className="relative grid size-11 place-items-center rounded-full text-white transition hover:bg-white/10"
     >
@@ -50,7 +54,7 @@ function CartButton() {
           {count > 99 ? '99+' : count}
         </span>
       )}
-    </Link>
+    </button>
   );
 }
 

@@ -111,6 +111,11 @@ export function reviewGroups(state: CartState, index: CatalogIndex): ReviewGroup
     .filter((group: ReviewGroup) => group.lines.length > 0);
 }
 
+/** Name of one product colour, e.g. "Wyze Cam v4, White" (used in accessible labels). */
+export function lineItemLabel(line: ReviewLine): string {
+  return line.variant ? `${line.product.title}, ${line.variant.label}` : line.title;
+}
+
 export function selectedPlan(state: CartState, index: CatalogIndex): Plan | undefined {
   return state.planId ? index.plansById.get(state.planId) : undefined;
 }
