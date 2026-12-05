@@ -1,7 +1,7 @@
 import { type ReactNode, useCallback, useMemo, useReducer, useState } from 'react';
 import type { Catalog } from '../types/catalog';
-import { createBundleReducer } from './bundleReducer';
-import { buildCatalogIndex } from './catalogIndex';
+import { createBundleReducer } from '../domain/bundleReducer';
+import { buildCatalogIndex } from '../domain/catalogIndex';
 import { BundleContext, type BundleContextValue } from './bundleContext';
 import { initialConfiguration, saveSystem } from './persistence';
 

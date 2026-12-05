@@ -1,4 +1,4 @@
-import type { Catalog, Plan, Product, Step, Variant } from '../types/catalog';
+import type { Catalog, Plan, Product, Step, Variant } from '../types/catalog.ts';
 
 /** Variant id used for products that have no colour options. */
 export const DEFAULT_VARIANT_ID = 'default';

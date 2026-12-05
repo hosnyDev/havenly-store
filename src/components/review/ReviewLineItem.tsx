@@ -1,6 +1,6 @@
 import { cn } from '../../lib/cn';
-import type { ReviewLine } from '../../state/selectors';
-import { quantityBounds } from '../../state/catalogIndex';
+import type { ReviewLine } from '../../domain/selectors';
+import { quantityBounds } from '../../domain/catalogIndex';
 import { Price } from '../ui/Price';
 import { QuantityStepper } from '../ui/QuantityStepper';
 

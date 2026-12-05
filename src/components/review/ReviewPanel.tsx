@@ -8,7 +8,7 @@ import {
   reviewGroups,
   selectedPlan,
   totals,
-} from '../../state/selectors';
+} from '../../domain/selectors';
 import { PlanShieldIcon, TruckIcon } from '../ui/icons';
 import { Price } from '../ui/Price';
 import { PlanName } from '../builder/PlanOptions';

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { catalog } from '../test/fixtures';
 import { type BundleAction, type BundleState, createBundleReducer } from './bundleReducer';
 import { buildCatalogIndex } from './catalogIndex';
-import { sanitizeConfiguration } from './persistence';
+import { sanitizeConfiguration } from './sanitize';
 import {
   activeVariantId,
   productTotalQuantity,

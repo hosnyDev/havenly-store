@@ -1,13 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { catalog } from '../test/fixtures';
-import { buildCatalogIndex } from './catalogIndex';
-import {
-  STORAGE_KEY,
-  initialConfiguration,
-  loadSavedSystem,
-  sanitizeConfiguration,
-  saveSystem,
-} from './persistence';
+import { buildCatalogIndex } from '../domain/catalogIndex';
+import { sanitizeConfiguration } from '../domain/sanitize';
+import { STORAGE_KEY, initialConfiguration, loadSavedSystem, saveSystem } from './persistence';
 
 const index = buildCatalogIndex(catalog);
 const defaults = () => sanitizeConfiguration(catalog.defaultConfiguration, index);

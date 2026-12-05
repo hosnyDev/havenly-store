@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { Catalog } from '../types/catalog';
-import type { BundleState } from './bundleReducer';
-import type { CatalogIndex } from './catalogIndex';
+import type { BundleState } from '../domain/bundleReducer';
+import type { CatalogIndex } from '../domain/catalogIndex';
 import type { SaveResult } from './persistence';
 
 export interface BundleContextValue {

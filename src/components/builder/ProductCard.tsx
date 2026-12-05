@@ -1,8 +1,8 @@
 import type { Product } from '../../types/catalog';
 import { cn } from '../../lib/cn';
 import { useBundle } from '../../state/bundleContext';
-import { findVariant, quantityBounds } from '../../state/catalogIndex';
-import { activeVariantId, productTotalQuantity, quantityOf } from '../../state/selectors';
+import { findVariant, quantityBounds } from '../../domain/catalogIndex';
+import { activeVariantId, productTotalQuantity, quantityOf } from '../../domain/selectors';
 import { Price } from '../ui/Price';
 import { QuantityStepper } from '../ui/QuantityStepper';
 import { VariantSelector } from './VariantSelector';

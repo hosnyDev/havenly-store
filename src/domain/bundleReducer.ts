@@ -1,5 +1,10 @@
-import type { Configuration } from '../types/catalog';
-import { type CatalogIndex, clampQuantity, findVariant, DEFAULT_VARIANT_ID } from './catalogIndex';
+import type { Configuration } from '../types/catalog.ts';
+import {
+  type CatalogIndex,
+  clampQuantity,
+  findVariant,
+  DEFAULT_VARIANT_ID,
+} from './catalogIndex.ts';
 
 export type BundleState = Configuration;
 

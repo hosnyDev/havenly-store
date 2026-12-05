@@ -1,6 +1,11 @@
-import type { Category, Cents, Plan, Product, Step, Variant } from '../types/catalog';
-import type { BundleState } from './bundleReducer';
-import { type CatalogIndex, DEFAULT_VARIANT_ID, findVariant, variantIdsOf } from './catalogIndex';
+import type { Category, Cents, Plan, Product, Step, Variant } from '../types/catalog.ts';
+import type { BundleState } from './bundleReducer.ts';
+import {
+  type CatalogIndex,
+  DEFAULT_VARIANT_ID,
+  findVariant,
+  variantIdsOf,
+} from './catalogIndex.ts';
 
 /** The variant the product card is currently bound to. */
 export function activeVariantId(state: BundleState, product: Product): string {

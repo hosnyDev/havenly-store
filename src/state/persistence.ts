@@ -1,11 +1,6 @@
-import type { Configuration, Product, Quantities } from '../types/catalog';
-import {
-  type CatalogIndex,
-  clampQuantity,
-  findVariant,
-  quantityBounds,
-  variantIdsOf,
-} from './catalogIndex';
+import type { Configuration } from '../types/catalog';
+import type { CatalogIndex } from '../domain/catalogIndex';
+import { isRecord, sanitizeConfiguration } from '../domain/sanitize';
 
 export const STORAGE_KEY = 'secure-bundle-builder:saved-system';
 const SCHEMA_VERSION = 1;
@@ -24,10 +19,6 @@ export interface LoadedSystem {
   savedAt: Date | null;
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
 function getStorage(): Storage | null {
   try {
     return typeof window !== 'undefined' ? window.localStorage : null;
@@ -35,58 +26,6 @@ function getStorage(): Storage | null {
     // Accessing localStorage throws when storage is blocked (e.g. some privacy modes).
     return null;
   }
-}
-
-/**
- * Coerces untrusted data (a saved system or the catalog's default) into a valid
- * configuration for the current catalog: unknown products, variants, plans and steps
- * are dropped, quantities are clamped and required products get their minimum.
- */
-export function sanitizeConfiguration(raw: unknown, index: CatalogIndex): Configuration {
-  const source = isRecord(raw) ? raw : {};
-  const rawQuantities = isRecord(source.quantities) ? source.quantities : {};
-  const rawActive = isRecord(source.activeVariants) ? source.activeVariants : {};
-
-  const quantities: Quantities = {};
-  index.catalog.products.forEach((product: Product) => {
-    const rawLines = isRecord(rawQuantities[product.id]) ? rawQuantities[product.id] : {};
-    const lines: Record<string, number> = {};
-    const variantIds = variantIdsOf(product);
-    variantIds.forEach((variantId: string) => {
-      const value = (rawLines as Record<string, unknown>)[variantId];
-      if (typeof value === 'number' && value > 0) {
-        lines[variantId] = clampQuantity(product, value);
-      }
-    });
-    // Required products (e.g. the hub) always carry their minimum quantity.
-    const { min } = quantityBounds(product);
-    if (min > 0 && !variantIds.some((variantId: string) => (lines[variantId] ?? 0) >= min)) {
-      lines[variantIds[0]] = min;
-    }
-    if (Object.keys(lines).length > 0) quantities[product.id] = lines;
-  });
-
-  const activeVariants: Record<string, string> = {};
-  Object.entries(rawActive).forEach(([productId, variantId]: [string, unknown]) => {
-    const product = index.productsById.get(productId);
-    if (product && typeof variantId === 'string' && findVariant(product, variantId)) {
-      activeVariants[productId] = variantId;
-    }
-  });
-
-  const planId =
-    typeof source.planId === 'string' && index.plansById.has(source.planId)
-      ? source.planId
-      : source.planId === null
-        ? null
-        : (index.catalog.defaultConfiguration.planId ?? null);
-
-  const openStepId =
-    typeof source.openStepId === 'string' && index.stepsById.has(source.openStepId)
-      ? source.openStepId
-      : null;
-
-  return { quantities, activeVariants, planId, openStepId };
 }
 
 export function saveSystem(configuration: Configuration, index: CatalogIndex): SaveResult {

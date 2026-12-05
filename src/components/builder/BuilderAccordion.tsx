@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 import type { Product, Step } from '../../types/catalog';
 import { cn } from '../../lib/cn';
 import { useBundle } from '../../state/bundleContext';
-import { stepSelectedCount } from '../../state/selectors';
+import { stepSelectedCount } from '../../domain/selectors';
 import { ChevronIcon, StepIcon } from '../ui/icons';
 import { PlanOptions } from './PlanOptions';
 import { ProductCard } from './ProductCard';

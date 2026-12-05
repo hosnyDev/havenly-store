@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useBundle } from '../../state/bundleContext';
-import type { BundleState } from '../../state/bundleReducer';
+import type { BundleState } from '../../domain/bundleReducer';
 import type { SaveResult } from '../../state/persistence';
 
 const dateFormatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' });
