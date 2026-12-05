@@ -6,6 +6,7 @@ import { AboutPage } from './pages/AboutPage';
 import { BuildPage } from './pages/BuildPage';
 import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
+import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { ShopPage } from './pages/ShopPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -29,6 +30,7 @@ export const routes: RouteObject[] = [
           { path: 'build', element: <BuildPage /> },
           { path: 'cart', element: <CartPage /> },
           { path: 'about', element: <AboutPage /> },
+          { path: 'contact', element: <ContactPage /> },
           { path: 'orders/:orderNumber', element: <OrderConfirmationPage /> },
           { path: 'track', element: <TrackOrderPage /> },
           { path: '*', element: <NotFoundPage /> },

@@ -123,7 +123,7 @@ export function OrderConfirmationPage() {
                 <Icon name="phone" className="size-4" /> {company.phone.display}
               </a>
               <Link
-                to="/contact"
+                to={`/contact?topic=order&order=${order.orderNumber}`}
                 className="flex items-center gap-2 text-accent-strong hover:underline"
               >
                 <Icon name="mail" className="size-4" /> Send us a message
