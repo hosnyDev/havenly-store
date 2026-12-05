@@ -14,6 +14,8 @@ It keeps the same catalog, variants and pricing logic, and adds:
 
 React 19 · TypeScript · Vite · Tailwind CSS v4 · React Router · a zero-dependency Node API · Vitest + Testing Library
 
+**Live demo: https://havenly-store.vercel.app**
+
 ![Home page](docs/screenshots/home.webp)
 
 > Havenly is a **fictional company**. No real orders are taken or charged, contact details are made up (555 phone numbers, `.example` emails), and product names and photos belong to their respective owners.
@@ -38,11 +40,21 @@ npm run build && npm start   # http://localhost:3001
 | `npm run dev`                | API + Vite dev server with HMR (Vite proxies `/api`)                    |
 | `npm run build`              | Type-check and build to `dist/`                                         |
 | `npm start`                  | Serve `dist/` and the API from one Node process (`$PORT`, default 3001) |
-| `npm test`                   | 75 unit, integration and API tests (Vitest + Testing Library)           |
+| `npm test`                   | 76 unit, integration and API tests (Vitest + Testing Library)           |
 | `npm run lint` / `typecheck` | ESLint / TypeScript                                                     |
 | `npm run format`             | Prettier (with Tailwind class sorting)                                  |
 
 Orders, contact messages and newsletter sign-ups are stored as JSON files in `server/.data/` (git-ignored). Set `DATA_DIR` to store them somewhere else.
+
+### Deploying to Vercel
+
+Import the repository into Vercel; `vercel.json` takes care of the rest. Vercel only runs static files and serverless functions, not a long-running Node server, so `scripts/build-vercel.js` writes Vercel's [Build Output API](https://vercel.com/docs/build-output-api) format:
+
+- `dist/` is served as static files.
+- The API (the same `server/app.js` handler) is bundled with Vite into one Node function, with the shared TypeScript domain code compiled in.
+- `/api/*` is routed to that function, and every other path to the single-page app.
+
+On Vercel, the function can only write to its own temporary `/tmp` folder, so orders and messages last only as long as that instance. A lookup made much later can come back "not found". A real deployment would plug a database in behind the storage interface.
 
 ### Test cards
 
@@ -168,20 +180,20 @@ The API also protects itself:
 
 ## Testing
 
-`npm test` runs **75 tests**:
+`npm test` runs **76 tests**:
 
 - **Domain:** the reducer and selectors, totals, the hub rule, the starter kit, clamping, and saving and restoring the cart (including stale data).
 - **API** (`server/app.test.js`, real HTTP requests against a temporary data directory):
   - server-side pricing, express shipping, the hub rule, and refusing a tampered total;
   - unknown products and impossible quantities, field errors, declined cards and JSON-only bodies;
   - order lookup only with the matching email;
-  - contact messages, newsletter de-duplication and rate limiting.
+  - contact messages, newsletter de-duplication, and rate limiting (per visitor, even behind a proxy).
 - **Integration** (the whole app with a mocked `fetch`):
   - home, shop and product pages, and the builder (tests ported from the take-home);
   - **checkout end to end, against the real server pricing code:** confirmation, a declined card, server field errors, a refresh mid-checkout and an empty cart;
   - order tracking, the contact form and the newsletter.
 
-I also checked every page in real Chrome with Playwright at 1440px and 390px wide. Those scripts aren't committed.
+I also checked every page in real Chrome with Playwright at 1440px and 390px wide, and ran the full purchase flow against the live Vercel deployment. Those scripts aren't committed.
 
 ## Decisions and tradeoffs
 
