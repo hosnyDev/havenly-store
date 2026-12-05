@@ -46,15 +46,18 @@
   "categories": [
     {
       "id": "cameras",
-      "label": "Cameras"
+      "label": "Cameras",
+      "description": "Indoor, outdoor, pan-and-tilt, battery and doorbell cameras for every corner of your home."
     },
     {
       "id": "sensors",
-      "label": "Sensors"
+      "label": "Sensors",
+      "description": "Know the moment something moves, with sensors that set up in seconds."
     },
     {
       "id": "accessories",
-      "label": "Accessories"
+      "label": "Accessories",
+      "description": "Extra storage and protection for the gear you already have."
     }
   ],
   "products": [
@@ -84,6 +87,12 @@
           "label": "Black",
           "swatch": "/images/swatches/wyze-cam-v4-black.webp"
         }
+      ],
+      "highlights": [
+        "2.5K QHD video with color night vision",
+        "Weather-resistant, for indoors or out",
+        "Two-way audio and a built-in siren",
+        "Records to a microSD card or the cloud"
       ]
     },
     {
@@ -107,6 +116,12 @@
           "label": "Black",
           "swatch": "/images/swatches/wyze-cam-pan-v3-black.webp"
         }
+      ],
+      "highlights": [
+        "360° pan and 180° tilt, steered from your phone",
+        "Motion tracking follows activity across the room",
+        "1080p video with color night vision",
+        "Weather-resistant, for indoors or out"
       ]
     },
     {
@@ -132,6 +147,12 @@
           "swatch": "/images/swatches/wyze-cam-floodlight-v2-black.webp",
           "image": "/images/products/wyze-cam-floodlight-v2-black.webp"
         }
+      ],
+      "highlights": [
+        "2K video with a 160° wide-angle view",
+        "Bright, motion-activated LED floodlights",
+        "Built-in siren to scare off intruders",
+        "Hardwired: replaces an existing outdoor light"
       ]
     },
     {
@@ -141,7 +162,13 @@
       "description": "Two cameras. Two views. Double the porch protection.",
       "learnMoreUrl": "https://www.wyze.com/products/wyze-duo-cam-doorbell",
       "image": "/images/products/wyze-duo-cam-doorbell.webp",
-      "priceCents": 6998
+      "priceCents": 6998,
+      "highlights": [
+        "Two cameras: one for visitors, one for packages",
+        "A head-to-toe view of your porch",
+        "Two-way audio to talk to whoever’s at the door",
+        "Connects to your existing doorbell wiring"
+      ]
     },
     {
       "id": "wyze-battery-cam-pro",
@@ -164,6 +191,12 @@
           "swatch": "/images/swatches/wyze-battery-cam-pro-black.webp",
           "image": "/images/products/wyze-battery-cam-pro-black.webp"
         }
+      ],
+      "highlights": [
+        "2.5K HDR video",
+        "Rechargeable battery: no outlet or wiring needed",
+        "Weather-resistant for outdoor use",
+        "Color night vision with a built-in spotlight"
       ]
     },
     {
@@ -173,7 +206,13 @@
       "description": "Get an alert the moment motion is detected in any room.",
       "learnMoreUrl": "https://www.wyze.com/products/wyze-sense-motion-sensor-v2",
       "image": "/images/products/wyze-sense-motion-sensor.webp",
-      "priceCents": 2999
+      "priceCents": 2999,
+      "highlights": [
+        "Instant alerts the moment motion is detected",
+        "Small and wireless: sticks anywhere",
+        "Battery powered, no wiring",
+        "Pairs with the Wyze Sense Hub, included free"
+      ]
     },
     {
       "id": "wyze-sense-hub",
@@ -185,7 +224,12 @@
       "priceCents": 0,
       "compareAtCents": 2992,
       "maxQuantity": 1,
-      "requiredWith": ["wyze-sense-motion-sensor"]
+      "requiredWith": ["wyze-sense-motion-sensor"],
+      "highlights": [
+        "Connects your Wyze Sense sensors to the app",
+        "Included free whenever your cart has a sensor",
+        "Plugs into any outlet and sets up in minutes"
+      ]
     },
     {
       "id": "wyze-microsd-256gb",
@@ -193,7 +237,12 @@
       "title": "Wyze MicroSD Card (256GB)",
       "description": "Continuous local recording, so footage is saved even when the Wi-Fi drops.",
       "image": "/images/products/wyze-microsd-256gb.webp",
-      "priceCents": 2098
+      "priceCents": 2098,
+      "highlights": [
+        "256GB of local storage",
+        "Continuous recording, even when the Wi-Fi drops",
+        "Fits Wyze cameras with a microSD slot"
+      ]
     }
   ],
   "plans": [

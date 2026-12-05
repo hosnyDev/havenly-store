@@ -28,6 +28,7 @@ export type Step = ProductStep | PlanStep;
 export interface Category {
   id: string;
   label: string;
+  description: string;
 }
 
 export interface Variant {
@@ -46,6 +47,8 @@ export interface Product {
   /** Overrides the title in the review panel, e.g. "Wyze Sense Hub (Required)". */
   reviewTitle?: string;
   description: string;
+  /** Short selling points for the product page. */
+  highlights: string[];
   learnMoreUrl?: string;
   badge?: string;
   image: string;
