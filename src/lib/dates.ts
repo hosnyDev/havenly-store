@@ -6,9 +6,12 @@ const dayFormatter = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
 });
 
+/** One day, with non-breaking spaces so "Tue, Dec 8" never wraps in the middle. */
+const formatDay = (date: Date) => dayFormatter.format(date).replace(/ /g, '\u00a0');
+
 /** "Wed, Dec 9 – Fri, Dec 11" (or a single day when both ends match). */
 export function formatDeliveryWindow({ earliest, latest }: DeliveryWindow): string {
-  const start = dayFormatter.format(earliest);
-  const end = dayFormatter.format(latest);
+  const start = formatDay(earliest);
+  const end = formatDay(latest);
   return start === end ? start : `${start} – ${end}`;
 }

@@ -1,11 +1,14 @@
 import type { RouteObject } from 'react-router';
+import { CheckoutLayout } from './app/CheckoutLayout';
 import { RootLayout } from './app/RootLayout';
 import { StoreLayout } from './app/StoreLayout';
 import { BuildPage } from './pages/BuildPage';
 import { CartPage } from './pages/CartPage';
+import { CheckoutPage } from './pages/CheckoutPage';
 import { HomePage } from './pages/HomePage';
 import { ShopPage } from './pages/ShopPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { OrderConfirmationPage } from './pages/OrderConfirmationPage';
 import { ProductPage } from './pages/ProductPage';
 import { RouteErrorPage } from './pages/RouteErrorPage';
 
@@ -23,8 +26,14 @@ export const routes: RouteObject[] = [
           { path: 'products/:productId', element: <ProductPage /> },
           { path: 'build', element: <BuildPage /> },
           { path: 'cart', element: <CartPage /> },
+          { path: 'orders/:orderNumber', element: <OrderConfirmationPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
+      },
+      {
+        // Checkout drops the store navigation, so there's nothing to wander off into.
+        element: <CheckoutLayout />,
+        children: [{ path: 'checkout', element: <CheckoutPage /> }],
       },
     ],
   },

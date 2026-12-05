@@ -189,3 +189,15 @@ export function starterKitCart(index: CatalogIndex): CartState {
   const { quantities, planId } = index.catalog.starterKit;
   return sanitizeConfiguration({ quantities, planId, activeVariants: {} }, index);
 }
+
+/** The cart as order items: one entry per product colour with a quantity. */
+export function cartItems(
+  state: CartState,
+): Array<{ productId: string; variantId: string; quantity: number }> {
+  return Object.entries(state.quantities).flatMap(
+    ([productId, lines]: [string, Record<string, number>]) =>
+      Object.entries(lines)
+        .filter(([, quantity]: [string, number]) => quantity > 0)
+        .map(([variantId, quantity]: [string, number]) => ({ productId, variantId, quantity })),
+  );
+}
