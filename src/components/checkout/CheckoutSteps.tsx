@@ -68,7 +68,7 @@ export function CheckoutStep({
             onClick={onEdit}
             className="rounded-full px-3 py-1.5 text-sm font-semibold text-accent-strong hover:bg-accent-soft"
           >
-            Change<span className="sr-only"> {title.toLowerCase()}</span>
+            Change <span className="sr-only">{title.toLowerCase()}</span>
           </button>
         )}
       </div>

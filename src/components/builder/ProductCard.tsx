@@ -63,7 +63,7 @@ export function ProductCard({ product }: { product: Product }) {
               to={`/products/${product.id}`}
               className="font-semibold whitespace-nowrap text-accent-strong hover:underline"
             >
-              Learn more<span className="sr-only"> about {product.title}</span>
+              Learn more <span className="sr-only">about {product.title}</span>
             </Link>
           </p>
         </div>
